@@ -200,6 +200,43 @@ const projects=[
       ]
     },
     {
+      id:'parkmind', tag:'Personal project', tagLight:false,
+      title:'ParkMind — self-taught autonomous parking',
+      blurb:'A car that learns perpendicular parking from scratch with reinforcement learning, in a custom 2D simulator.',
+      description:'The problem: can a car learn to park with no demonstrations, scripted trajectories or parking rules? Built with AI assistance, which I tested, debugged and enhanced: a kinematic bicycle-model simulator, a Gymnasium environment and Stable-Baselines3 training. With parked cars on both sides, two of three training seeds parked successfully in 99–100% of 100 fixed test starts and the third reached 66%, so it is not yet reliable across seeds.',
+      tech:['Python','Gymnasium','Stable-Baselines3','PPO','Pygame'],
+      images:[
+        {src:'parkmind-1.png', alt:'ParkMind simulator showing the car parked successfully between two parked cars, with its driven path'},
+        {src:'parkmind-2.gif', alt:'ParkMind animation of the car manoeuvring into the parking bay'},
+        {src:'parkmind-3.png', alt:'ParkMind chart of training success rate against environment steps for four PPO configurations'}
+      ]
+    },
+    {
+      id:'mathmon', tag:'Personal project', tagLight:false,
+      title:'MATHMON — maths monster-collecting RPG',
+      blurb:'An 8-bit RPG where every attack is a maths question and AI agents shape the next challenge.',
+      description:'The problem: making maths practice engaging for learners aged 12 to 17. Built with AI assistance, which I tested, debugged and enhanced: a Pygame RPG with starters, quests, boss battles, hints and a learning profile, where AI agents watch how the player learns. The result is a game that plays on a computer or in the browser with no account or internet needed.',
+      tech:['Python','Pygame','Anthropic API'],
+      images:[
+        {src:'mathmon-1.png', alt:'MATHMON boss battle where a correct answer lands a critical hit and interrupts the enemy'},
+        {src:'mathmon-2.png', alt:'MATHMON overworld map after completing the broken bridge quest'},
+        {src:'mathmon-3.png', alt:'MATHMON battle menu with the options Fight, Monster, Bag and Run'},
+        {src:'mathmon-4.png', alt:'MATHMON MathDex listing discovered monsters with details for Voltix'},
+        {src:'mathmon-5.png', alt:'MATHMON Recovery Center healing a monster by solving a subtraction question'}
+      ]
+    },
+    {
+      id:'oshincafe', tag:'Personal project', tagLight:false,
+      title:'Oshin Cafe — website and ordering system',
+      blurb:'Cafe website with online ordering, WhatsApp reservations and a staff console for orders and menu.',
+      description:'The problem: a cafe needs customers to see its menu and order online, and staff to manage it all. Built with AI assistance, which I tested, debugged and enhanced: a React site with promotions and menu, a staff console with live orders and an admin sales dashboard, backed by Supabase. The site is live and still being finalised.',
+      tech:['React','TypeScript','Vite','Tailwind CSS','Supabase'],
+      images:[
+        {src:'oshincafe-1.png', alt:'Oshin Cafe home page with headline and a dried chili fried rice photo'},
+        {src:'oshincafe-2.png', alt:'Oshin Cafe signature dishes section with prices and order buttons'}
+      ]
+    },
+    {
       id:'medtrack', tag:'Final Year Project (Diploma)', tagLight:true,
       title:'MedTrack — clinic management system',
       blurb:'Full clinic platform covering registration, prescriptions, inventory, insurance claims, and billing.',
