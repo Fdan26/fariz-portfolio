@@ -132,7 +132,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px}
 </div></section>
 
 <section id="about"><div class="wrap about">
-<img src="fariz-photo.jpg" alt="Portrait of Fariz Danish" width="413" loading="lazy">
+<img src="images/profile/fariz-photo.jpg" alt="Portrait of Fariz Danish" width="413" loading="lazy">
 <div><h2>About me</h2>
 <p>I'm a Computer Science (AI) student at Universiti Teknikal Malaysia Melaka, working on my bachelor's after completing my diploma with a strong foundation in system development and data.</p>
 <p>My work spans machine learning, data analytics and web development: a leakage-free classification pipeline for materials-science data, a full clinic management platform, and internal automation tools during my internship at Malaysia Aviation Group.</p>
@@ -171,17 +171,17 @@ const projects=[
       blurb:'90.6% accuracy classifying 5 materials from X-ray diffraction scans with LightGBM, benchmarked against 14 other models.',
       description:'End-to-end ML pipeline classifying 5 materials (AZO, FTO, ITO, MZO, ZnO) from X-ray diffraction scans using ~359 engineered features across 6 groups. Applied physics-motivated data augmentation to grow the dataset to 640 samples, then benchmarked 15 classifiers with leakage-free repeated stratified cross-validation. Best model: LightGBM, 90.6% holdout accuracy (Cohen’s κ = 0.88).',
       tech:['Python','LightGBM','XGBoost','Scikit-learn'],
-      cover:{src:'FYP-7.jpg'},
+      cover:{src:'images/tco/FYP-7.jpg'},
       images:[
-        {src:'FYP-1.jpeg', alt:''},
-        {src:'FYP-2.jpeg', alt:''},
-        {src:'FYP-3.jpeg', alt:''},
-        {src:'FYP-4.jpeg', alt:''},
-        {src:'FYP-5.jpg', alt:''},
-        {src:'FYP-6.jpg', alt:''},
-        {src:'FYP-7.jpg', alt:''},
-        {src:'FYP-8.jpg', alt:''},
-        {src:'FYP-9.jpg', alt:''},
+        {src:'images/tco/FYP-1.jpeg', alt:''},
+        {src:'images/tco/FYP-2.jpeg', alt:''},
+        {src:'images/tco/FYP-3.jpeg', alt:''},
+        {src:'images/tco/FYP-4.jpeg', alt:''},
+        {src:'images/tco/FYP-5.jpg', alt:''},
+        {src:'images/tco/FYP-6.jpg', alt:''},
+        {src:'images/tco/FYP-7.jpg', alt:''},
+        {src:'images/tco/FYP-8.jpg', alt:''},
+        {src:'images/tco/FYP-9.jpg', alt:''},
       ]
     },
     {
@@ -191,12 +191,12 @@ const projects=[
       description:'Full end-to-end telemetry system for Automobilista 2: captures live UDP telemetry (speed, RPM, throttle, brake, steering, lap position) straight from the sim, records every session to a local database with automatic lap tracking, and drives a live dashboard with real-time gauges and rolling charts. Built automatic corner detection that segments each lap and measures brake points, apex speed, and throttle application corner-by-corner, plus a "best lap possible" calculator that stitches together the fastest segment through every corner across all sessions. An AI coaching layer reads the data and reports exactly where time is being lost, and where technique is already solid. Reverse-engineered an undocumented UDP protocol and traced a subtle bug back to a 1.6-second telemetry dropout mid-lap, validating every fix against synthetic data with a known correct answer before trusting it on real laps.',
       tech:['Python','UDP sockets','SQLite','WebSockets','Chart.js','JavaScript'],
       images:[
-        {src:'deltatrain-setup.jpg', alt:'DeltaTrain desk setup with live telemetry dashboard'},
-        {src:'deltatrain-session-viewer.png', alt:'DeltaTrain session viewer showing lap times and speed chart'},
-        {src:'deltatrain-corner-analysis.png', alt:'DeltaTrain corner-by-corner analysis table'},
-        {src:'deltatrain-telemetry-1.png', alt:'DeltaTrain RPM, throttle, brake and steering charts'},
-        {src:'deltatrain-telemetry-2.png', alt:'DeltaTrain RPM and throttle brake charts'},
-        {src:'deltatrain-ai-coach.png', alt:'DeltaTrain AI coach corner-by-corner recommendations'}
+        {src:'images/deltatrain/deltatrain-setup.jpg', alt:'DeltaTrain desk setup with live telemetry dashboard'},
+        {src:'images/deltatrain/deltatrain-session-viewer.png', alt:'DeltaTrain session viewer showing lap times and speed chart'},
+        {src:'images/deltatrain/deltatrain-corner-analysis.png', alt:'DeltaTrain corner-by-corner analysis table'},
+        {src:'images/deltatrain/deltatrain-telemetry-1.png', alt:'DeltaTrain RPM, throttle, brake and steering charts'},
+        {src:'images/deltatrain/deltatrain-telemetry-2.png', alt:'DeltaTrain RPM and throttle brake charts'},
+        {src:'images/deltatrain/deltatrain-ai-coach.png', alt:'DeltaTrain AI coach corner-by-corner recommendations'}
       ]
     },
     {
@@ -206,9 +206,9 @@ const projects=[
       description:'The problem: can a car learn to park with no demonstrations, scripted trajectories or parking rules? Built with AI assistance, which I tested, debugged and enhanced: a kinematic bicycle-model simulator, a Gymnasium environment and Stable-Baselines3 training. With parked cars on both sides, two of three training seeds parked successfully in 99–100% of 100 fixed test starts and the third reached 66%, so it is not yet reliable across seeds.',
       tech:['Python','Gymnasium','Stable-Baselines3','PPO','Pygame'],
       images:[
-        {src:'parkmind-1.png', alt:'ParkMind simulator showing the car parked successfully between two parked cars, with its driven path'},
-        {src:'parkmind-2.gif', alt:'ParkMind animation of the car manoeuvring into the parking bay'},
-        {src:'parkmind-3.png', alt:'ParkMind chart of training success rate against environment steps for four PPO configurations'}
+        {src:'images/parkmind/parkmind-1.png', alt:'ParkMind simulator showing the car parked successfully between two parked cars, with its driven path'},
+        {src:'images/parkmind/parkmind-2.gif', alt:'ParkMind animation of the car manoeuvring into the parking bay'},
+        {src:'images/parkmind/parkmind-3.png', alt:'ParkMind chart of training success rate against environment steps for four PPO configurations'}
       ]
     },
     {
@@ -218,11 +218,11 @@ const projects=[
       description:'The problem: making maths practice engaging for learners aged 12 to 17. Built with AI assistance, which I tested, debugged and enhanced: a Pygame RPG with starters, quests, boss battles, hints and a learning profile, where AI agents watch how the player learns. The result is a game that plays on a computer or in the browser with no account or internet needed.',
       tech:['Python','Pygame','Anthropic API'],
       images:[
-        {src:'mathmon-1.png', alt:'MATHMON boss battle where a correct answer lands a critical hit and interrupts the enemy'},
-        {src:'mathmon-2.png', alt:'MATHMON overworld map after completing the broken bridge quest'},
-        {src:'mathmon-3.png', alt:'MATHMON battle menu with the options Fight, Monster, Bag and Run'},
-        {src:'mathmon-4.png', alt:'MATHMON MathDex listing discovered monsters with details for Voltix'},
-        {src:'mathmon-5.png', alt:'MATHMON Recovery Center healing a monster by solving a subtraction question'}
+        {src:'images/mathmon/mathmon-1.png', alt:'MATHMON boss battle where a correct answer lands a critical hit and interrupts the enemy'},
+        {src:'images/mathmon/mathmon-2.png', alt:'MATHMON overworld map after completing the broken bridge quest'},
+        {src:'images/mathmon/mathmon-3.png', alt:'MATHMON battle menu with the options Fight, Monster, Bag and Run'},
+        {src:'images/mathmon/mathmon-4.png', alt:'MATHMON MathDex listing discovered monsters with details for Voltix'},
+        {src:'images/mathmon/mathmon-5.png', alt:'MATHMON Recovery Center healing a monster by solving a subtraction question'}
       ]
     },
     {
@@ -232,8 +232,8 @@ const projects=[
       description:'The problem: a cafe needs customers to see its menu and order online, and staff to manage it all. Built with AI assistance, which I tested, debugged and enhanced: a React site with promotions and menu, a staff console with live orders and an admin sales dashboard, backed by Supabase. The site is live and still being finalised.',
       tech:['React','TypeScript','Vite','Tailwind CSS','Supabase'],
       images:[
-        {src:'oshincafe-1.png', alt:'Oshin Cafe home page with headline and a dried chili fried rice photo'},
-        {src:'oshincafe-2.png', alt:'Oshin Cafe signature dishes section with prices and order buttons'}
+        {src:'images/oshincafe/oshincafe-1.png', alt:'Oshin Cafe home page with headline and a dried chili fried rice photo'},
+        {src:'images/oshincafe/oshincafe-2.png', alt:'Oshin Cafe signature dishes section with prices and order buttons'}
       ]
     },
     {
@@ -242,19 +242,19 @@ const projects=[
       blurb:'Full clinic platform covering registration, prescriptions, inventory, insurance claims, and billing.',
       description:'Full-scale clinic management platform covering the entire patient journey from registration to pharmacy: patient registration and queueing, doctor prescription workflows, a product catalog with category filters, inventory management with stock levels and expiry alerts, panel insurance claims across 12+ providers with file uploads and status tracking, and a transaction report with receipt generation. Built with HTML, CSS, and PHP, backed by a relational database designed in phpMyAdmin to keep patient records, prescriptions, and inventory in sync across every module.',
       tech:['HTML','CSS','PHP','phpMyAdmin','RDBMS'],
-      cover:{src:'medtrack-3.png'},
+      cover:{src:'images/medtrack/medtrack-3.png'},
       images:[
-        {src:'medtrack-3.png', alt:'MedTrack inventory management'},
-        {src:'medtrack-10.png', alt:'MedTrack patient registration list'},
-        {src:'medtrack-6.png', alt:'MedTrack pending prescriptions'},
-        {src:'medtrack-2.png', alt:'MedTrack doctor appointment prescriptions'},
-        {src:'medtrack-7.png', alt:'MedTrack prescription details and product selection'},
-        {src:'medtrack-11.png', alt:'MedTrack product list'},
-        {src:'medtrack-4.png', alt:'MedTrack edit stock item'},
-        {src:'medtrack-8.png', alt:'MedTrack panel claims portal'},
-        {src:'medtrack-9.png', alt:'MedTrack claims history'},
-        {src:'medtrack-1.png', alt:'MedTrack stock and panel claim alerts'},
-        {src:'medtrack-5.png', alt:'MedTrack transaction report'},
+        {src:'images/medtrack/medtrack-3.png', alt:'MedTrack inventory management'},
+        {src:'images/medtrack/medtrack-10.png', alt:'MedTrack patient registration list'},
+        {src:'images/medtrack/medtrack-6.png', alt:'MedTrack pending prescriptions'},
+        {src:'images/medtrack/medtrack-2.png', alt:'MedTrack doctor appointment prescriptions'},
+        {src:'images/medtrack/medtrack-7.png', alt:'MedTrack prescription details and product selection'},
+        {src:'images/medtrack/medtrack-11.png', alt:'MedTrack product list'},
+        {src:'images/medtrack/medtrack-4.png', alt:'MedTrack edit stock item'},
+        {src:'images/medtrack/medtrack-8.png', alt:'MedTrack panel claims portal'},
+        {src:'images/medtrack/medtrack-9.png', alt:'MedTrack claims history'},
+        {src:'images/medtrack/medtrack-1.png', alt:'MedTrack stock and panel claim alerts'},
+        {src:'images/medtrack/medtrack-5.png', alt:'MedTrack transaction report'},
       ]
     },
     {
@@ -264,15 +264,15 @@ const projects=[
       description:'AI-based mobile app built with a team of four for a university AI workshop, delivering race predictions, news, and driver insight in one place for F1 fans. A prediction engine trained on historical FastF1 data benchmarked XGBoost against Random Forest, a neural network, and logistic regression — XGBoost led with 95.8% average accuracy, powering a live countdown to the next Grand Prix, a projected podium, and full-grid win probabilities. Also includes "F1 Insider," an AI chatbot that summarises RSS news headlines and answers driver-specific questions, "Identify Driver AI" for photo-based driver recognition and stats lookup, and a community "Fan Pulse" driver rating system.',
       tech:['Python','XGBoost','Random Forest','Pandas','FastF1'],
       images:[
-        {src:'F1pred-1.png', alt:'F1 Smart Companion live countdown to the next Grand Prix'},
-        {src:'F1pred-2.png', alt:'F1 Smart Companion AI forecast projected podium and win probabilities'},
-        {src:'F1pred-5.png', alt:'F1 Smart Companion driver directory with team filters'},
-        {src:'F1pred-6.png', alt:'F1 Smart Companion Identify Driver AI photo lookup showing driver stats'},
-        {src:'F1pred-4.png', alt:'F1 Smart Companion AI-curated trending F1 news headlines'},
-        {src:'F1pred-7.png', alt:'F1 Insider chatbot summarising the latest F1 news'},
-        {src:'F1pred-8.png', alt:'F1 Insider chatbot answering a driver-specific news query'},
-        {src:'F1pred-3.png', alt:'F1 Smart Companion Fan Pulse community driver ratings'},
-        {src:'F1pred-poster.png', alt:'F1 Smart Companion research poster summarising objectives, methodology, and results'}
+        {src:'images/f1/F1pred-1.png', alt:'F1 Smart Companion live countdown to the next Grand Prix'},
+        {src:'images/f1/F1pred-2.png', alt:'F1 Smart Companion AI forecast projected podium and win probabilities'},
+        {src:'images/f1/F1pred-5.png', alt:'F1 Smart Companion driver directory with team filters'},
+        {src:'images/f1/F1pred-6.png', alt:'F1 Smart Companion Identify Driver AI photo lookup showing driver stats'},
+        {src:'images/f1/F1pred-4.png', alt:'F1 Smart Companion AI-curated trending F1 news headlines'},
+        {src:'images/f1/F1pred-7.png', alt:'F1 Insider chatbot summarising the latest F1 news'},
+        {src:'images/f1/F1pred-8.png', alt:'F1 Insider chatbot answering a driver-specific news query'},
+        {src:'images/f1/F1pred-3.png', alt:'F1 Smart Companion Fan Pulse community driver ratings'},
+        {src:'images/f1/F1pred-poster.png', alt:'F1 Smart Companion research poster summarising objectives, methodology, and results'}
       ],
       link:{label:'Watch demo video', href:'https://youtu.be/QSdyePM0pE4?si=FQ_a6vqwEeeSsKmF'}
     },
@@ -283,9 +283,9 @@ const projects=[
       description:'Real-time computer vision application in MATLAB for fatigue monitoring via webcam. Detects the face and eye region each frame, tracks eye closure ("darkness ratio") and blink rate over a rolling window, and raises a live "DROWSINESS ALERT" overlay when eyes stay closed past a threshold or blink rate drops below 5/min for 30 seconds.',
       tech:['MATLAB','Computer vision','Image processing'],
       images:[
-        {src:'AI_Drowsiness-flowchart.png', alt:'AI drowsiness detection system logic flowchart'},
-        {src:'AI_Drowsiness-output2.jpg', alt:'AI drowsiness detection tracking face and eyes with live blink rate'},
-        {src:'AI_Drowsiness-output1.jpg', alt:'AI drowsiness detection triggering a drowsiness alert'}
+        {src:'images/drowsiness/AI_Drowsiness-flowchart.png', alt:'AI drowsiness detection system logic flowchart'},
+        {src:'images/drowsiness/AI_Drowsiness-output2.jpg', alt:'AI drowsiness detection tracking face and eyes with live blink rate'},
+        {src:'images/drowsiness/AI_Drowsiness-output1.jpg', alt:'AI drowsiness detection triggering a drowsiness alert'}
       ],
       link:{label:'Watch demo video', href:'https://www.youtube.com/watch?v=v1Fvc5lOq28'}
     },
@@ -296,11 +296,11 @@ const projects=[
       description:'Group project building a hybrid Fuzzy C-Means (FCM) and Fuzzy Inference System (FIS) model that estimates a job candidate’s hiring potential, wrapped in a MATLAB App Designer GUI. Unlabelled candidate data (age, experience, interview score, skill score, education level) is clustered per-feature with FCM to generate fuzzy membership functions, then a Mamdani FIS with 15 expert-defined rules across 5 inputs scores each candidate 0–10 and classifies them Low, Medium, or High. The app supports both individual evaluation and batch upload, with results colour-coded and the top 3 candidates highlighted automatically.',
       tech:['MATLAB','Fuzzy logic','FCM clustering','Mamdani FIS','App Designer'],
       images:[
-        {src:'HR_emp-2.png', alt:'Hiring potential estimator objectives and system workflow'},
-        {src:'HR_emp-3.png', alt:'Hiring potential estimator original and processed candidate dataset'},
-        {src:'HR_emp-4.png', alt:'Hiring potential estimator Mamdani fuzzy inference system structure'},
-        {src:'HR_emp-1.png', alt:'Hiring potential estimator MATLAB app individual and batch evaluation tabs'},
-        {src:'HR_emp-5.png', alt:'Hiring potential estimator individual evaluation interface with hiring potential score'}
+        {src:'images/hr/HR_emp-2.png', alt:'Hiring potential estimator objectives and system workflow'},
+        {src:'images/hr/HR_emp-3.png', alt:'Hiring potential estimator original and processed candidate dataset'},
+        {src:'images/hr/HR_emp-4.png', alt:'Hiring potential estimator Mamdani fuzzy inference system structure'},
+        {src:'images/hr/HR_emp-1.png', alt:'Hiring potential estimator MATLAB app individual and batch evaluation tabs'},
+        {src:'images/hr/HR_emp-5.png', alt:'Hiring potential estimator individual evaluation interface with hiring potential score'}
       ]
     },
     {
@@ -309,19 +309,29 @@ const projects=[
       blurb:'Analyzed over 700,000 Malaysian vehicle registration records using machine learning to predict consumer trends and built an interactive Power BI dashboard to visualize regional market demand.',
       description:'This project transformed over 700,000 raw Malaysian government vehicle registration records into actionable market insights for automotive stakeholders. After cleaning the dataset and extracting temporal features, multiple machine learning models were evaluated using 10-fold cross-validation, where a Random Forest model achieved a near-perfect R² of 0.98 in predicting trends. To make these insights accessible, an interactive Power BI dashboard was developed, featuring geospatial heat maps, monthly trend lines, and brand distributions to streamline data-driven decision-making. ',
       tech:['Python','Pandas','Scikit-learn','Power BI'],
-      cover:{src:'VehReg-1.png'},
+      cover:{src:'images/vehicle/VehReg-1.png'},
       images:[
-        {src:'VehReg-1.png', alt:'Vehicle registration project: Power BI dashboard'},
-        {src:'VehReg-2.png', alt:'Vehicle registration project: title slide'},
-        {src:'VehReg-3.png', alt:'Vehicle registration project: introduction'},
-        {src:'VehReg-4.png', alt:'Vehicle registration project: business understanding'},
-        {src:'VehReg-5.png', alt:'Vehicle registration project: data understanding'},
-        {src:'VehReg-6.png', alt:'Vehicle registration project: data preparation'},
-        {src:'VehReg-7.png', alt:'Vehicle registration project: modelling'},
-        {src:'VehReg-8.png', alt:'Vehicle registration project: evaluation'},
-        {src:'VehReg-9.png', alt:'Vehicle registration project: dashboard features'},
-        {src:'VehReg-10.png', alt:'Vehicle registration project: limitations and future work'},
-        {src:'VehReg-11.png', alt:'Vehicle registration project: conclusion'},
+        {src:'images/vehicle/VehReg-1.png', alt:'Vehicle registration project: Power BI dashboard'},
+        {src:'images/vehicle/VehReg-2.png', alt:'Vehicle registration project: title slide'},
+        {src:'images/vehicle/VehReg-3.png', alt:'Vehicle registration project: introduction'},
+        {src:'images/vehicle/VehReg-4.png', alt:'Vehicle registration project: business understanding'},
+        {src:'images/vehicle/VehReg-5.png', alt:'Vehicle registration project: data understanding'},
+        {src:'images/vehicle/VehReg-6.png', alt:'Vehicle registration project: data preparation'},
+        {src:'images/vehicle/VehReg-7.png', alt:'Vehicle registration project: modelling'},
+        {src:'images/vehicle/VehReg-8.png', alt:'Vehicle registration project: evaluation'},
+        {src:'images/vehicle/VehReg-9.png', alt:'Vehicle registration project: dashboard features'},
+        {src:'images/vehicle/VehReg-10.png', alt:'Vehicle registration project: limitations and future work'},
+        {src:'images/vehicle/VehReg-11.png', alt:'Vehicle registration project: conclusion'},
+      ]
+    },
+    {
+      id:'merentasmasa', tag:'Under development', tagLight:false,
+      title:'Merentas Masa — historical investigation game',
+      blurb:'A pixel-art investigation game set in Kuala Lumpur in 1957, playable in English and Bahasa Melayu, still under development.',
+      description:'The problem: turning the history around the 1957 Proclamation of Independence into a mystery the player solves. Built with AI assistance, which I tested, debugged and enhanced: a Godot game where a time agent gathers evidence to find who altered the historical record, with rule-based characters and an optional LLM backend. It is still under development.',
+      tech:['Godot','GDScript','FastAPI','LangGraph'],
+      images:[
+        {src:'images/merentasmasa/merentasmasa-1.png', alt:'Title card reading Merentas Masa, under development'}
       ]
     }
 ];
