@@ -45,9 +45,11 @@ canvas{position:absolute;left:0;bottom:0;width:100%;height:38vh;-webkit-mask:lin
 h1{font-size:clamp(44px,6.4vw,88px);letter-spacing:-.015em;max-width:15ch}
 .hero p{max-width:46ch;margin:26px 0 34px;font-size:19px}
 
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.chips button{background:none;border:1px solid var(--line);color:var(--mist);border-radius:99px;padding:8px 18px;font:400 14px Manrope,sans-serif;cursor:pointer}
-.chips button[aria-pressed=true]{border-color:var(--brass);color:var(--text)}
+.chips{position:sticky;top:76px;z-index:4;display:flex;gap:4px;width:fit-content;max-width:100%;margin:0 auto 32px;padding:6px;overflow-x:auto;scrollbar-width:none;border:1px solid color-mix(in srgb,var(--text) 14%,transparent);border-radius:99px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 30px #0004}
+.chips button{flex:none;white-space:nowrap;background:none;border:0;color:var(--mist);border-radius:99px;padding:8px 18px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.chips button:hover{color:var(--text)}
+.chips button[aria-pressed=true]{background:var(--brass);color:var(--on)}
+.chips button:focus-visible{outline-offset:-3px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
 .card{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .3s}
 .card[hidden]{display:none}
@@ -56,6 +58,8 @@ h1{font-size:clamp(44px,6.4vw,88px);letter-spacing:-.015em;max-width:15ch}
 .card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px at var(--x,50%) var(--y,50%),#c9ae7e2b,transparent 70%)}
 .card:hover::after{opacity:1}
 .card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.card .v{display:block;width:100%;aspect-ratio:16/10;border:0;background:#05080f}
+.card:first-child .v{height:100%}
 .card .t{padding:24px 26px 28px;display:flex;flex-direction:column;gap:8px}
 .card .k{color:var(--brass);font-size:14px}
 .card:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1fr;align-items:center}
@@ -200,6 +204,7 @@ const projects=[
         {src:'images/deltatrain/deltatrain-setup-engineer.png', alt:'DeltaTrain setup engineer asking how the car behaves on corner entry'},
         {src:'images/deltatrain/deltatrain-ai-coach.png', alt:'DeltaTrain AI coach corner-by-corner recommendations'}
       ],
+      video:'https://www.tiktok.com/player/v1/7668634271707319572?autoplay=1&loop=1&rel=0',
       link:{label:'Watch demo video', href:'https://vt.tiktok.com/ZStYMRx2N/'}
     },
     {
@@ -211,6 +216,7 @@ const projects=[
       images:[
         {src:'images/headtracker/headtracker-1.png', alt:'Head tracker window showing the webcam view with face landmarks, head direction readouts and tuning controls'}
       ],
+      video:'https://www.tiktok.com/player/v1/7696179452052638994?autoplay=1&loop=1&rel=0',
       link:{label:'Watch demo video', href:'https://vt.tiktok.com/ZStYMjGu3/'}
     },
     {
@@ -311,6 +317,7 @@ const projects=[
         {src:'images/f1/F1pred-3.png', alt:'F1 Smart Companion Fan Pulse community driver ratings'},
         {src:'images/f1/F1pred-poster.png', alt:'F1 Smart Companion research poster summarising objectives, methodology, and results'}
       ],
+      video:'https://www.youtube-nocookie.com/embed/QSdyePM0pE4?autoplay=1&mute=1&rel=0',
       link:{label:'Watch demo video', href:'https://youtu.be/QSdyePM0pE4?si=FQ_a6vqwEeeSsKmF'}
     },
     {
@@ -324,6 +331,7 @@ const projects=[
         {src:'images/drowsiness/AI_Drowsiness-output2.jpg', alt:'AI drowsiness detection tracking face and eyes with live blink rate'},
         {src:'images/drowsiness/AI_Drowsiness-output1.jpg', alt:'AI drowsiness detection triggering a drowsiness alert'}
       ],
+      video:'https://www.youtube-nocookie.com/embed/v1Fvc5lOq28?autoplay=1&mute=1&rel=0',
       link:{label:'Watch demo video', href:'https://www.youtube.com/watch?v=v1Fvc5lOq28'}
     },
     {
@@ -379,19 +387,24 @@ $('theme').onclick=()=>{theme(root.dataset.theme==='dark'?'light':'dark');if(sti
 addEventListener('scroll',()=>document.querySelector('.bar').classList.toggle('stuck',scrollY>20),{passive:true});
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+const group=t=>t.startsWith('Final Year')?'Final year':t==='Personal project'?'Personal':t==='Under development'?'In progress':'Other';
+// players load only while on screen, so off-screen videos stop
+const watch=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target;if(e.isIntersecting){if(!f.src)f.src=f.dataset.src}else if(f.src)f.removeAttribute('src')}),{threshold:.4});
 projects.forEach((p,i)=>{
- const b=document.createElement('button');b.className='card';b.type='button';b.dataset.tag=p.tag;
+ const b=document.createElement(p.video?'div':'button');b.className='card';b.dataset.group=group(p.tag);
+ if(p.video){b.tabIndex=0;b.setAttribute('role','button');b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}}}else b.type='button';
  const cover=p.cover||p.images[0];
- b.innerHTML=`<img src="${cover.src}" alt="" loading="lazy"><span class="t"><span class="k">${p.tag}</span><h3>${p.title}</h3><span class="muted">${p.blurb}</span></span>`;
+ b.innerHTML=(p.video?`<iframe class="v" data-src="${p.video}" title="${p.title} demo video" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<img src="${cover.src}" alt="" loading="lazy">`)+`<span class="t"><span class="k">${p.tag}</span><h3>${p.title}</h3><span class="muted">${p.blurb}</span></span>`;
  b.onclick=()=>open(i);
- b.onpointermove=e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;b.style.setProperty('--x',x*100+'%');b.style.setProperty('--y',y*100+'%');if(fine&&!still)b.style.transform=`perspective(1100px) rotateX(${(.5-y)*4}deg) rotateY(${(x-.5)*4}deg)`};
+ b.onpointermove=e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;b.style.setProperty('--x',x*100+'%');b.style.setProperty('--y',y*100+'%');if(fine&&!still&&!p.video)b.style.transform=`perspective(1100px) rotateX(${(.5-y)*4}deg) rotateY(${(x-.5)*4}deg)`};
  b.onpointerleave=()=>b.style.transform='';
- const pos={deltatrain:'center 68%',f1:'center 45%'}[p.id];if(pos)b.querySelector('img').style.objectPosition=pos;
+ const pos={deltatrain:'center 68%',f1:'center 45%'}[p.id];if(pos&&!p.video)b.querySelector('img').style.objectPosition=pos;
  $('grid').appendChild(b);
+ if(p.video&&!still)watch.observe(b.querySelector('.v'));else if(p.video)b.querySelector('.v').src=p.video.replace('autoplay=1','autoplay=0');
 });
-['All',...new Set(projects.map(p=>p.tag))].forEach(tag=>{
+['All',...new Set(projects.map(p=>group(p.tag)))].forEach(tag=>{
  const b=document.createElement('button');b.type='button';b.textContent=tag;b.setAttribute('aria-pressed',tag==='All');
- b.onclick=()=>{[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed',c===b));[...$('grid').children].forEach(c=>c.hidden=tag!=='All'&&c.dataset.tag!==tag)};
+ b.onclick=()=>{[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed',c===b));[...$('grid').children].forEach(c=>c.hidden=tag!=='All'&&c.dataset.group!==tag)};
  $('chips').appendChild(b);
 });
 
