@@ -190,14 +190,14 @@ const projects=[
       id:'deltatrain', tag:'Personal project', tagLight:false,
       title:'DeltaTrain — sim racing telemetry and AI coaching',
       blurb:'Live sim-racing telemetry with automatic corner analysis and an AI coach that pinpoints exactly where time is lost.',
-      description:'Full end-to-end telemetry system for Automobilista 2: captures live UDP telemetry (speed, RPM, throttle, brake, steering, lap position) straight from the sim, records every session to a local database with automatic lap tracking, and drives a live dashboard with real-time gauges and rolling charts. Built automatic corner detection that segments each lap and measures brake points, apex speed, and throttle application corner-by-corner, plus a "best lap possible" calculator that stitches together the fastest segment through every corner across all sessions. An AI coaching layer reads the data and reports exactly where time is being lost, and where technique is already solid. Reverse-engineered an undocumented UDP protocol and traced a subtle bug back to a 1.6-second telemetry dropout mid-lap, validating every fix against synthetic data with a known correct answer before trusting it on real laps.',
+      description:'Full end-to-end telemetry system for Automobilista 2, now also recording Assetto Corsa Competizione: captures live UDP telemetry (speed, RPM, throttle, brake, steering, lap position) straight from the sim, records every session to a local database with automatic lap tracking, and drives a live dashboard with real-time gauges and rolling charts. Built automatic corner detection that segments each lap and measures brake points, apex speed, and throttle application corner-by-corner, plus a "best lap possible" calculator that stitches together the fastest segment through every corner across all sessions. An AI coaching layer reads the data and reports exactly where time is being lost, and where technique is already solid. Newer additions include a live track map, per-car reports, a two-car comparison and a guided setup engineer that works from how the car feels. Reverse-engineered an undocumented UDP protocol and traced a subtle bug back to a 1.6-second telemetry dropout mid-lap, validating every fix against synthetic data with a known correct answer before trusting it on real laps.',
       tech:['Python','UDP sockets','SQLite','WebSockets','Chart.js','JavaScript'],
       images:[
         {src:'images/deltatrain/deltatrain-setup.jpg', alt:'DeltaTrain desk setup with live telemetry dashboard'},
-        {src:'images/deltatrain/deltatrain-session-viewer.png', alt:'DeltaTrain session viewer showing lap times and speed chart'},
-        {src:'images/deltatrain/deltatrain-corner-analysis.png', alt:'DeltaTrain corner-by-corner analysis table'},
-        {src:'images/deltatrain/deltatrain-telemetry-1.png', alt:'DeltaTrain RPM, throttle, brake and steering charts'},
-        {src:'images/deltatrain/deltatrain-telemetry-2.png', alt:'DeltaTrain RPM and throttle brake charts'},
+        {src:'images/deltatrain/deltatrain-report.png', alt:'DeltaTrain session report with lap times and speed, throttle, brake, RPM and steering charts'},
+        {src:'images/deltatrain/deltatrain-compare.png', alt:'DeltaTrain track map with numbered corners beside a two-car comparison table'},
+        {src:'images/deltatrain/deltatrain-corners.png', alt:'DeltaTrain named corners and corner-by-corner time lost against the reference lap'},
+        {src:'images/deltatrain/deltatrain-setup-engineer.png', alt:'DeltaTrain setup engineer asking how the car behaves on corner entry'},
         {src:'images/deltatrain/deltatrain-ai-coach.png', alt:'DeltaTrain AI coach corner-by-corner recommendations'}
       ]
     },
