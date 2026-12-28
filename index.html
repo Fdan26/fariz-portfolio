@@ -239,6 +239,29 @@ const projects=[
       ]
     },
     {
+      id:'faceattendance', tag:'Personal project', tagLight:false,
+      title:'Face Attendance — face recognition clock in and out',
+      blurb:'A web portal that records clock in and clock out by recognising faces with FaceNet.',
+      description:'The problem: recording staff attendance from a webcam instead of signing in by hand. Built with AI assistance, which I tested, debugged and enhanced: MTCNN face detection with FaceNet recognition, a FastAPI portal with user management, kiosk mode, location capture, CSV export and an optional head-turn check. Photos are not stored, only the face vectors.',
+      tech:['Python','FaceNet','PyTorch','FastAPI','SQLite'],
+      images:[
+        {src:'images/faceattendance/faceattendance-1.png', alt:'Face Attendance dashboard with demo clock in and clock out records'},
+        {src:'images/faceattendance/faceattendance-2.png', alt:'Face Attendance user management page with demo staff'}
+      ]
+    },
+    {
+      id:'accserver', tag:'Personal project', tagLight:false,
+      title:'ACC Race Control — dedicated server manager',
+      blurb:'A local web app for running an Assetto Corsa Competizione dedicated server without editing config files by hand.',
+      description:'The problem: an ACC dedicated server is configured through JSON files, which is slow and easy to break. Built with AI assistance, which I tested, debugged and enhanced: a web admin with start, stop and restart, a live log, editors for the event, rules, entry list and settings with validation, saved presets with backups, and a join page over Tailscale where friends send team requests for the host to approve.',
+      tech:['Python','FastAPI','JavaScript','HTML','CSS','Tailscale'],
+      images:[
+        {src:'images/accserver/accserver-1.png', alt:'ACC Race Control dashboard with the weekend schedule, connected drivers, live log and loaded config'},
+        {src:'images/accserver/accserver-2.png', alt:'ACC Race Control event editor with track, weather and session settings'},
+        {src:'images/accserver/accserver-3.png', alt:'ACC Race Control entry list editor with demo drivers and cars'}
+      ]
+    },
+    {
       id:'medtrack', tag:'Final Year Project (Diploma)', tagLight:true,
       title:'MedTrack — clinic management system',
       blurb:'Full clinic platform covering registration, prescriptions, inventory, insurance claims, and billing.',
