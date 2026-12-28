@@ -199,7 +199,19 @@ const projects=[
         {src:'images/deltatrain/deltatrain-corners.png', alt:'DeltaTrain named corners and corner-by-corner time lost against the reference lap'},
         {src:'images/deltatrain/deltatrain-setup-engineer.png', alt:'DeltaTrain setup engineer asking how the car behaves on corner entry'},
         {src:'images/deltatrain/deltatrain-ai-coach.png', alt:'DeltaTrain AI coach corner-by-corner recommendations'}
-      ]
+      ],
+      link:{label:'Watch demo video', href:'https://vt.tiktok.com/ZStYMRx2N/'}
+    },
+    {
+      id:'headtracker', tag:'Personal project', tagLight:false,
+      title:'AMS2 Webcam Head Tracker',
+      blurb:'Turns an ordinary webcam into head tracking for Automobilista 2, with no VR headset or extra hardware.',
+      description:'The problem: looking toward an apex or mirror in a sim normally needs VR or dedicated tracking hardware. Built with AI assistance, which I tested, debugged and enhanced: a Python app that reads head pose with MediaPipe, smooths it, applies adjustable sensitivity curves and sends it through OpenTrack to the game, with profiles and in-game hotkeys. It lets the driver look around the cockpit while keeping their eyes on one monitor.',
+      tech:['Python','MediaPipe','OpenCV','NumPy','UDP','OpenTrack'],
+      images:[
+        {src:'images/headtracker/headtracker-1.png', alt:'Head tracker window showing the webcam view with face landmarks, head direction readouts and tuning controls'}
+      ],
+      link:{label:'Watch demo video', href:'https://vt.tiktok.com/ZStYMjGu3/'}
     },
     {
       id:'parkmind', tag:'Personal project', tagLight:false,
